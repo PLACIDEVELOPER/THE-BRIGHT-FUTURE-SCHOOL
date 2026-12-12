@@ -1,0 +1,234 @@
+.news-events-page .section {
+  padding: 1.2rem 0;
+}
+
+.news-events-page .section-header,
+.news-events-page .section-title-wrap {
+  margin-bottom: 0.75rem;
+}
+
+.news-events-page h2,
+.news-events-page h3,
+.news-events-page h4 {
+  line-height: 1.22;
+  margin-top: 0;
+}
+
+.news-events-page p {
+  line-height: 1.42;
+  margin-top: 0;
+}
+
+.news-events-page .grid-3 {
+  gap: 0.85rem;
+}
+
+/* Section Headers & Count Pills */
+.ne-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.8rem;
+}
+
+.ne-section-header .section-header,
+.ne-section-header .section-title-wrap {
+  margin-bottom: 0;
+}
+
+.ne-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.65rem;
+}
+
+.ne-count-pill.accent {
+  color: var(--color-warning);
+  background-color: var(--color-accent-light);
+  border-color: transparent;
+}
+
+/* Announcements Stack */
+.announcements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.announcement-item-card {
+  padding: 0.95rem 1.15rem;
+  border-left: 4px solid var(--color-accent);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.announcement-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.announcement-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.15rem;
+}
+
+.announcement-date {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.announcement-item-card h3 {
+  font-size: 1.04rem;
+  color: var(--color-primary);
+  margin-bottom: 0.15rem;
+}
+
+.announcement-item-card p {
+  color: var(--color-text-secondary);
+  font-size: 0.89rem;
+  margin-bottom: 0;
+}
+
+.announcement-read-btn {
+  flex-shrink: 0;
+}
+
+.ne-card-wrap {
+  cursor: pointer;
+  height: 100%;
+  transition: transform var(--transition-fast);
+}
+
+.ne-card-wrap:hover {
+  transform: translateY(-2px);
+}
+
+.ne-empty-state {
+  padding: 1.35rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Bottom Callout Bar */
+.ne-cta-bar {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ne-cta-bar h3 {
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin-bottom: 0.2rem;
+}
+
+.ne-cta-bar p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+.ne-cta-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Detail Modal */
+.ne-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 22, 54, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 1100;
+}
+
+.ne-modal-card {
+  max-width: 620px;
+  width: 100%;
+  padding: 1.35rem 1.45rem;
+  border-top: 4px solid var(--color-primary);
+}
+
+.ne-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.ne-modal-badge {
+  margin-bottom: 0.3rem;
+}
+
+.ne-modal-header h3 {
+  color: var(--color-primary);
+  font-size: 1.16rem;
+  margin-bottom: 0.2rem;
+}
+
+.ne-modal-meta {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.ne-modal-image {
+  width: 100%;
+  max-height: 270px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  margin-bottom: 0.85rem;
+}
+
+.ne-modal-body {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .news-events-page .section {
+    padding: 0.9rem 0;
+  }
+
+  .announcement-item-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.85rem 1rem;
+  }
+
+  .ne-modal-card {
+    padding: 1.15rem 1.2rem;
+  }
+}

@@ -1,0 +1,214 @@
+.academics-page .section {
+  padding: 1.2rem 0;
+}
+
+.academics-page .section-header,
+.academics-page .section-title-wrap {
+  margin-bottom: 0.75rem;
+}
+
+.academics-page h2,
+.academics-page h3,
+.academics-page h4 {
+  line-height: 1.22;
+  margin-top: 0;
+}
+
+.academics-page p {
+  line-height: 1.42;
+  margin-top: 0;
+}
+
+.academics-page .grid-3 {
+  gap: 0.9rem;
+}
+
+/* Header + Filter Tabs */
+.academics-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.academics-header-row .section-header,
+.academics-header-row .section-title-wrap {
+  margin-bottom: 0;
+}
+
+.academics-filter-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.25rem;
+}
+
+.academics-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.academics-tab-btn:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.academics-tab-btn.active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Program Cards */
+.academic-card {
+  padding: 1.25rem 1.3rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  border-top: 4px solid var(--color-primary);
+}
+
+.academic-card.primary-accent {
+  border-top-color: var(--color-accent);
+}
+
+.academic-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.academic-age-pill {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg-page);
+  border: 1px solid var(--color-border);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.academic-card-title {
+  font-size: 1.18rem;
+  color: var(--color-primary);
+  margin-bottom: 0.4rem;
+}
+
+.academic-card-desc {
+  font-size: 0.91rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.academic-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin: 0;
+  padding: 0;
+}
+
+.academic-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.36;
+}
+
+.academic-check-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Assessment Callout Box */
+.academic-assessment {
+  background-color: var(--color-bg-page);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.9rem;
+  margin-top: auto;
+}
+
+.academic-assessment strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--color-primary);
+  margin-bottom: 0.2rem;
+}
+
+.academic-assessment p {
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+/* Empty State */
+.academics-empty-state {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* Bottom Callout Bar */
+.academics-cta-bar {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.academics-cta-bar h3 {
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin-bottom: 0.2rem;
+}
+
+.academics-cta-bar p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+.academics-cta-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .academics-page .section {
+    padding: 0.9rem 0;
+  }
+
+  .academic-card {
+    padding: 1rem 1.1rem;
+  }
+}

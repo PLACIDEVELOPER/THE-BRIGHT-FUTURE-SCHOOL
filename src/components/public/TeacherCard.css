@@ -1,0 +1,53 @@
+.teacher-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.teacher-photo-wrap {
+  height: 250px;
+  overflow: hidden;
+  background-color: var(--color-bg-subtle);
+}
+
+.teacher-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.teacher-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.teacher-name {
+  font-size: 1.15rem;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+
+.teacher-role {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-warning);
+  margin-bottom: 0.55rem;
+}
+
+.teacher-qual {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.teacher-bio {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}

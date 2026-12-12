@@ -1,0 +1,231 @@
+.facilities-page .section {
+  padding: 1.2rem 0;
+}
+
+.facilities-page .section-header,
+.facilities-page .section-title-wrap {
+  margin-bottom: 0.75rem;
+}
+
+.facilities-page h2,
+.facilities-page h3,
+.facilities-page h4 {
+  line-height: 1.22;
+  margin-top: 0;
+}
+
+.facilities-page p {
+  line-height: 1.42;
+  margin-top: 0;
+}
+
+.facilities-page .grid-3 {
+  gap: 0.9rem;
+}
+
+/* Header + Filter Tabs */
+.facilities-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.facilities-header-row .section-header,
+.facilities-header-row .section-title-wrap {
+  margin-bottom: 0;
+}
+
+.facilities-filter-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.25rem;
+}
+
+.facilities-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.facilities-tab-btn:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.facilities-tab-btn.active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Facility Card */
+.facility-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: pointer;
+  border-top: 3px solid var(--color-primary);
+}
+
+.facility-img {
+  height: 185px;
+  overflow: hidden;
+  background-color: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facility-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.facility-card:hover .facility-img img {
+  transform: scale(1.03);
+}
+
+.facility-body {
+  padding: 1.05rem 1.15rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.facility-badge {
+  align-self: flex-start;
+  margin-bottom: 0.2rem;
+}
+
+.facility-body h3 {
+  color: var(--color-primary);
+  font-size: 1.08rem;
+  margin-bottom: 0.15rem;
+}
+
+.facility-body p {
+  color: var(--color-text-secondary);
+  font-size: 0.89rem;
+  margin-bottom: 0;
+}
+
+/* Empty State */
+.facilities-empty-state {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Bottom Callout Bar */
+.facilities-cta-bar {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.facilities-cta-bar h3 {
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin-bottom: 0.2rem;
+}
+
+.facilities-cta-bar p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+.facilities-cta-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Facility Detail Modal */
+.facility-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 22, 54, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 1100;
+}
+
+.facility-modal-card {
+  max-width: 580px;
+  width: 100%;
+  padding: 1.35rem 1.45rem;
+  border-top: 4px solid var(--color-primary);
+}
+
+.facility-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.facility-modal-badge {
+  margin-bottom: 0.35rem;
+}
+
+.facility-modal-header h3 {
+  color: var(--color-primary);
+  font-size: 1.18rem;
+  margin-bottom: 0;
+}
+
+.facility-modal-image {
+  width: 100%;
+  max-height: 270px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  margin-bottom: 0.85rem;
+}
+
+.facility-modal-desc {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .facilities-page .section {
+    padding: 0.9rem 0;
+  }
+
+  .facility-img {
+    height: 170px;
+  }
+
+  .facility-body {
+    padding: 0.95rem 1.05rem;
+  }
+}
