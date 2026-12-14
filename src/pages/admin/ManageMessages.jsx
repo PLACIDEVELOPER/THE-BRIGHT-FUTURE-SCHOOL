@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Check, RefreshCw, Trash2 } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Check, CheckCircle2, RefreshCw, Trash2 } from 'lucide-react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { ref, get, onValue, update, remove } from 'firebase/database';
 import { auth, db } from '../../firebase/config';
@@ -24,11 +24,30 @@ export default function ManageMessages() {
   const [errorMsg, setErrorMsg] = useState('');
   const [retryCount, setRetryCount] = useState(0);
 
+  // Pop-up modal state & clicked element reference
+  const [popupMessage, setPopupMessage] = useState('');
+  const lastClickedElRef = useRef(null);
+  const topContainerRef = useRef(null);
+
   const handleRetry = useCallback(() => {
     setErrorMsg('');
     setLoading(true);
     setRetryCount((c) => c + 1);
   }, []);
+
+  const handleClosePopup = () => {
+    setPopupMessage('');
+
+    // Auto-scroll smoothly to the top of the page and focus/align where the user clicked
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (lastClickedElRef.current && document.body.contains(lastClickedElRef.current)) {
+      lastClickedElRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      lastClickedElRef.current = null;
+    } else if (topContainerRef.current) {
+      topContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -63,7 +82,6 @@ export default function ManageMessages() {
       setErrorMsg('');
 
       try {
-        // 1. Check /admins/{uid} before attaching protected listeners
         const adminSnap = await get(ref(db, `admins/${user.uid}`));
         if (!isMounted) return;
 
@@ -83,7 +101,6 @@ export default function ManageMessages() {
         return;
       }
 
-      // 2. Attach listeners only after admin verification succeeds
       let messagesReady = false;
       let inquiriesReady = false;
       const markReady = () => {
@@ -176,8 +193,10 @@ export default function ManageMessages() {
     })
     .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-  const markRead = async (item) => {
+  const markRead = async (item, event) => {
     if (!item?.id || !item?._node) return;
+    lastClickedElRef.current = event?.currentTarget?.closest('.card') || event?.currentTarget || null;
+
     const key = `${item._node}:${item.id}`;
     setBusyKey(key);
     setErrorMsg('');
@@ -189,6 +208,9 @@ export default function ManageMessages() {
           : { read: true, updatedAt: Date.now() };
 
       await update(ref(db, `${item._node}/${item.id}`), payload);
+      setPopupMessage(
+        `${item.isInquiry ? 'Admission inquiry' : 'Message'} from ${item.displayName} has been marked as read.`
+      );
     } catch (err) {
       setErrorMsg(formatFirebaseError(err, item._node));
     } finally {
@@ -196,14 +218,19 @@ export default function ManageMessages() {
     }
   };
 
-  const handleDelete = async (item) => {
+  const handleDelete = async (item, event) => {
     if (!item?.id || !item?._node) return;
+    lastClickedElRef.current = event?.currentTarget?.closest('.card') || null;
+
     const key = `${item._node}:${item.id}`;
     setBusyKey(key);
     setErrorMsg('');
 
     try {
       await remove(ref(db, `${item._node}/${item.id}`));
+      setPopupMessage(
+        `${item.isInquiry ? 'Admission inquiry' : 'Message'} from ${item.displayName} has been deleted.`
+      );
     } catch (err) {
       setErrorMsg(formatFirebaseError(err, item._node));
     } finally {
@@ -212,7 +239,70 @@ export default function ManageMessages() {
   };
 
   return (
-    <div>
+    <div ref={topContainerRef}>
+      {/* Confirmation Pop-up Modal (OK button only) */}
+      {popupMessage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(15, 23, 42, 0.55)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem',
+            zIndex: 9999,
+          }}
+        >
+          <div
+            className="card"
+            style={{
+              maxWidth: '400px',
+              width: '100%',
+              padding: '1.75rem',
+              textAlign: 'center',
+              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2)',
+            }}
+          >
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '48px',
+                height: '48px',
+                borderRadius: '9999px',
+                backgroundColor: '#dcfce7',
+                color: '#15803d',
+                marginBottom: '0.85rem',
+              }}
+            >
+              <CheckCircle2 size={26} />
+            </div>
+
+            <h2 style={{ fontSize: '1.15rem', color: 'var(--color-primary)', margin: '0 0 0.5rem' }}>
+              Confirmed
+            </h2>
+
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', margin: '0 0 1.35rem' }}>
+              {popupMessage}
+            </p>
+
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ minWidth: '110px' }}
+              autoFocus
+              onClick={handleClosePopup}
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
+
       <div
         style={{
           display: 'flex',
@@ -331,7 +421,7 @@ export default function ManageMessages() {
                         type="button"
                         className="btn btn-outline btn-sm"
                         disabled={isBusy}
-                        onClick={() => markRead(item)}
+                        onClick={(e) => markRead(item, e)}
                       >
                         <Check size={14} /> Mark Read
                       </button>
@@ -340,7 +430,7 @@ export default function ManageMessages() {
                       type="button"
                       className="btn btn-danger btn-sm"
                       disabled={isBusy}
-                      onClick={() => handleDelete(item)}
+                      onClick={(e) => handleDelete(item, e)}
                     >
                       <Trash2 size={14} /> Delete
                     </button>
